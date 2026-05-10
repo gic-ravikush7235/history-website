@@ -37,3 +37,28 @@ Stage Summary:
 - All 10 sections implemented with premium animations
 - Lenis smooth scrolling, cursor glow, scroll progress working
 - Production-ready code, zero lint errors
+
+---
+Task ID: 2
+Agent: Main Agent
+Task: Add scroll-driven video animation using uploaded frames at the start of the website
+
+Work Log:
+- Copied all 297 frames from upload/extracted to public/frames/ (renamed 001.jpg to 297.jpg)
+- Created ScrollVideo.tsx component with canvas-based scroll-driven frame animation
+- Uses useScroll + useTransform from Framer Motion to map scroll position to frame index
+- Optimized canvas rendering with opaque context, frame skip detection, and resize handling
+- Added cinematic overlay gradients (top/bottom/side vignettes) that intensify during scroll
+- Added AUREUM brand text overlay that fades in during early scroll and fades out
+- Added loading screen with progress bar while 297 frames preload
+- Added scroll indicator (animated mouse/scroll hint)
+- Rewrote Hero.tsx to include ScrollVideo first, then text content section below
+- Text section uses whileInView triggers for animations instead of immediate animate
+- All lint checks pass, dev server compiling successfully
+
+Stage Summary:
+- Scroll-driven video now plays at the start of the website (500vh scroll space)
+- 297 frames animate like a video as user scrolls down
+- After video section, text content and CTAs appear
+- Premium loading experience with golden progress bar
+- Zero lint errors
